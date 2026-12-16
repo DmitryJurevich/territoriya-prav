@@ -1,0 +1,1342 @@
+Добавил внизу сайта блок с юридическими документами: публичная оферта, политика обработки персональных данных и почта для обращений. Оба документа раскрываются по клику, в том же строгом оформлении.
+
+```html
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Территория Права — судебная защита | Юрист Дмитрий Лопаткин</title>
+<meta name="description" content="Профессиональная судебная защита: банковское право, 115-ФЗ, 161-ФЗ, споры с госорганами, имущественные споры. Юрист с опытом 8+ лет.">
+<meta name="theme-color" content="#0e1a2b">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Территория Права — судебная защита">
+<meta property="og:description" content="Юрист Дмитрий Лопаткин. Банковское право, 115-ФЗ, судебное представительство, споры с госорганами.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0e1a2b;
+    --ink-soft: #16243a;
+    --paper: #ffffff;
+    --paper-alt: #f6f7f9;
+    --line: #e3e6ec;
+    --line-strong: #c9ced8;
+    --text: #101828;
+    --text-soft: #4a5568;
+    --text-mute: #7b8494;
+    --gold: #b39257;
+    --gold-soft: #d8c39a;
+    --tg: #2aabee;
+    --wa: #25d366;
+    --max: #6a5cf5;
+    --radius: 4px;
+    --ease: cubic-bezier(.22,.61,.36,1);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: "Inter", -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    font-feature-settings: "tnum" 1, "kern" 1;
+    color: var(--text);
+    background: var(--paper);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  .container { max-width: 1140px; margin: 0 auto; padding: 0 32px; }
+  section { padding: 96px 0; }
+
+  .grid-bg {
+    background-image:
+      linear-gradient(to right, rgba(14,26,43,.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(14,26,43,.04) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 11px;
+    letter-spacing: 2.4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 600;
+    margin-bottom: 18px;
+  }
+  .eyebrow::before { content: ""; width: 28px; height: 1px; background: var(--gold); }
+
+  h1, h2, h3 { font-family: "Playfair Display", Georgia, serif; font-weight: 600; letter-spacing: -.01em; }
+  h2 { font-size: 40px; line-height: 1.18; margin-bottom: 24px; color: var(--ink); }
+  .lead { color: var(--text-soft); font-size: 17px; max-width: 620px; margin-bottom: 28px; }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity .7s var(--ease), transform .7s var(--ease);
+    will-change: opacity, transform;
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+    html { scroll-behavior: auto; }
+  }
+
+  /* ===== ШАПКА ===== */
+  .hero {
+    position: relative;
+    background: var(--ink);
+    color: #fff;
+    padding: 104px 0 88px;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(to right, rgba(255,255,255,.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255,255,255,.045) 1px, transparent 1px);
+    background-size: 72px 72px;
+    pointer-events: none;
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    top: -140px; right: -120px;
+    width: 480px; height: 480px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(179,146,87,.16), transparent 68%);
+    pointer-events: none;
+  }
+  .hero .container { position: relative; z-index: 1; }
+  .hero .eyebrow { color: var(--gold-soft); }
+  .hero .eyebrow::before { background: var(--gold-soft); }
+  .hero h1 {
+    font-size: 56px;
+    line-height: 1.1;
+    max-width: 820px;
+    margin-bottom: 26px;
+    overflow-wrap: break-word;
+    hyphens: auto;
+  }
+  .hero .lead { color: rgba(255,255,255,.74); max-width: 700px; font-size: 18px; }
+
+  .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 64px; }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--gold); color: #1a1206;
+    font-weight: 600; font-size: 15px;
+    padding: 15px 30px; border-radius: var(--radius);
+    text-decoration: none;
+    transition: background .2s, transform .2s;
+  }
+  .btn-primary:hover { background: #c9a769; transform: translateY(-1px); }
+  .btn-ghost {
+    display: inline-flex; align-items: center; gap: 10px;
+    border: 1px solid rgba(255,255,255,.28); color: #fff;
+    font-weight: 500; font-size: 15px;
+    padding: 15px 30px; border-radius: var(--radius);
+    text-decoration: none;
+    transition: border-color .2s, background .2s;
+  }
+  .btn-ghost:hover { border-color: var(--gold-soft); background: rgba(255,255,255,.05); }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-top: 1px solid rgba(255,255,255,.14);
+  }
+  .stat { padding: 30px 28px 0 0; }
+  .stat + .stat { padding-left: 32px; border-left: 1px solid rgba(255,255,255,.14); }
+  .stat b {
+    display: block;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 44px; line-height: 1;
+    color: var(--gold-soft);
+    margin-bottom: 10px;
+    font-variant-numeric: tabular-nums;
+  }
+  .stat span { font-size: 14px; color: rgba(255,255,255,.62); line-height: 1.5; }
+
+  /* ===== О ЮРИСТЕ ===== */
+  .about { background: var(--paper); }
+  .about-grid {
+    display: grid;
+    grid-template-columns: .8fr 1.2fr;
+    gap: 72px;
+    align-items: start;
+  }
+  .about-photo {
+    position: relative;
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: #e8e9ed;
+    aspect-ratio: 4 / 5;
+  }
+  .about-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .about-photo::after {
+    content: "";
+    position: absolute; inset: 0;
+    box-shadow: inset 0 0 0 1px rgba(14,26,43,.08);
+    pointer-events: none;
+  }
+  .about-text p { color: var(--text-soft); font-size: 16.5px; margin-bottom: 18px; }
+  .about-sign {
+    margin-top: 28px; padding-top: 22px;
+    border-top: 1px solid var(--line);
+    font-weight: 600; color: var(--ink); font-size: 15px;
+  }
+  .about-sign span { display: block; font-weight: 400; color: var(--text-mute); font-size: 13.5px; margin-top: 3px; }
+
+  /* ===== УСЛУГИ ===== */
+  .services { background: var(--paper-alt); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .services-head { margin-bottom: 44px; }
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .card { background: var(--paper); padding: 38px 36px; transition: background .25s; }
+  .card:hover { background: #fcfcfd; }
+  .card .num {
+    font-size: 11px; font-weight: 600; letter-spacing: 2px;
+    color: var(--gold); margin-bottom: 16px;
+    font-variant-numeric: tabular-nums;
+  }
+  .card h3 { font-size: 21px; margin-bottom: 12px; line-height: 1.3; color: var(--ink); }
+  .card p { font-size: 15px; color: var(--text-soft); }
+
+  /* ===== ОТЗЫВЫ ===== */
+  .reviews { background: var(--paper); border-bottom: 1px solid var(--line); }
+  .reviews-head { margin-bottom: 44px; }
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-bottom: 44px;
+  }
+  .review {
+    position: relative;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 32px 30px 28px;
+    background: var(--paper);
+    display: flex;
+    flex-direction: column;
+    transition: border-color .25s;
+  }
+  .review:hover { border-color: var(--line-strong); }
+  .review::before {
+    content: "“";
+    position: absolute;
+    top: 6px; left: 22px;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 56px;
+    line-height: 1;
+    color: var(--gold-soft);
+    opacity: .55;
+    pointer-events: none;
+  }
+  .review-text {
+    font-size: 15px;
+    color: var(--text-soft);
+    line-height: 1.72;
+    margin: 22px 0 24px;
+    flex: 1;
+  }
+  .review-author { border-top: 1px solid var(--line); padding-top: 18px; }
+  .review-author b {
+    display: block; font-size: 14.5px; font-weight: 600;
+    color: var(--ink); letter-spacing: .01em;
+  }
+  .review-author span {
+    display: block; font-size: 12.5px; color: var(--text-mute);
+    margin-top: 3px; letter-spacing: .02em;
+  }
+  .review-tag {
+    display: inline-block;
+    font-size: 10.5px; letter-spacing: 1.6px;
+    text-transform: uppercase; font-weight: 600;
+    color: var(--gold);
+    border: 1px solid var(--gold-soft);
+    border-radius: 2px;
+    padding: 3px 8px;
+    margin-bottom: 2px;
+  }
+
+  .reviews-cta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px;
+    flex-wrap: wrap;
+    border-top: 1px solid var(--line);
+    padding-top: 34px;
+  }
+  .reviews-cta p {
+    font-size: 15.5px;
+    color: var(--text-soft);
+    max-width: 620px;
+    margin: 0;
+  }
+  .reviews-cta p b { color: var(--ink); font-weight: 600; }
+  .btn-review {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--ink);
+    color: #fff;
+    font-weight: 600;
+    font-size: 15px;
+    padding: 15px 30px;
+    border-radius: var(--radius);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background .2s, transform .2s;
+  }
+  .btn-review:hover { background: var(--ink-soft); transform: translateY(-1px); }
+  .btn-review svg { flex: none; }
+
+  /* ===== ЧАСТЫЕ ВОПРОСЫ ===== */
+  .faq { background: var(--paper-alt); border-bottom: 1px solid var(--line); }
+  .faq-head { margin-bottom: 40px; }
+  .faq-list { border-top: 1px solid var(--line); }
+  .faq-item { border-bottom: 1px solid var(--line); }
+  .faq-question {
+    width: 100%;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 26px 0;
+    background: none;
+    border: none;
+    font: inherit;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--ink);
+    text-align: left;
+    cursor: pointer;
+    transition: color .2s;
+  }
+  .faq-question:hover { color: var(--gold); }
+  .faq-icon {
+    flex: none;
+    width: 22px;
+    height: 22px;
+    position: relative;
+    margin-top: 3px;
+  }
+  .faq-icon::before,
+  .faq-icon::after {
+    content: "";
+    position: absolute;
+    background: var(--gold);
+    transition: transform .3s var(--ease), opacity .3s;
+  }
+  .faq-icon::before { top: 10px; left: 0; width: 22px; height: 1.5px; }
+  .faq-icon::after { left: 10px; top: 0; width: 1.5px; height: 22px; }
+  .faq-item.open .faq-icon::after { transform: rotate(90deg); opacity: 0; }
+
+  .faq-answer {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows .32s var(--ease);
+  }
+  .faq-item.open .faq-answer { grid-template-rows: 1fr; }
+  .faq-answer > div { overflow: hidden; }
+  .faq-answer p {
+    font-size: 15.5px;
+    color: var(--text-soft);
+    line-height: 1.75;
+    padding: 0 60px 26px 0;
+    max-width: 880px;
+  }
+  .faq-answer p b { color: var(--ink); font-weight: 600; }
+
+  /* ===== BOOSTY ===== */
+  .boosty { background: var(--paper); text-align: center; border-bottom: 1px solid var(--line); }
+  .boosty .eyebrow { justify-content: center; }
+  .boosty h2 { max-width: 700px; margin: 0 auto 18px; }
+  .boosty .lead { margin: 0 auto 32px; }
+  .btn-dark {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--ink); color: #fff;
+    font-weight: 600; font-size: 15px;
+    padding: 16px 32px; border-radius: var(--radius);
+    text-decoration: none;
+    transition: background .2s, transform .2s;
+  }
+  .btn-dark:hover { background: var(--ink-soft); transform: translateY(-1px); }
+
+  /* ===== ЗАПИСЬ ===== */
+  .contact-cta { background: var(--ink); color: #fff; text-align: center; position: relative; overflow: hidden; }
+  .contact-cta::before {
+    content: "";
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(to right, rgba(255,255,255,.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255,255,255,.04) 1px, transparent 1px);
+    background-size: 72px 72px;
+    pointer-events: none;
+  }
+  .contact-cta .container { position: relative; z-index: 1; }
+  .contact-cta .eyebrow { justify-content: center; color: var(--gold-soft); }
+  .contact-cta .eyebrow::before { background: var(--gold-soft); }
+  .contact-cta h2 { color: #fff; max-width: 700px; margin: 0 auto 18px; }
+  .contact-cta .lead { color: rgba(255,255,255,.7); margin: 0 auto 40px; }
+
+  .cta-buttons { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-bottom: 32px; }
+  .btn-tg, .btn-wa, .btn-max, .btn-call {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 15px 28px; border-radius: var(--radius);
+    font-weight: 600; font-size: 15px;
+    text-decoration: none;
+    transition: transform .2s, filter .2s;
+    border: 1px solid transparent;
+  }
+  .btn-tg { background: var(--tg); color: #fff; }
+  .btn-wa { background: var(--wa); color: #06301a; }
+  .btn-max { background: var(--max); color: #fff; }
+  .btn-call { background: transparent; color: var(--gold-soft); border-color: rgba(216,195,154,.5); }
+  .btn-tg:hover, .btn-wa:hover, .btn-max:hover, .btn-call:hover { transform: translateY(-2px); filter: brightness(1.05); }
+  .btn-call:hover { background: rgba(216,195,154,.1); }
+  .btn-tg svg, .btn-wa svg, .btn-max svg, .btn-call svg { flex: none; }
+
+  .cta-note { font-size: 13.5px; color: rgba(255,255,255,.5); line-height: 1.8; }
+  .cta-note b { color: rgba(255,255,255,.78); font-weight: 600; }
+
+  /* ===== КОНТАКТЫ ===== */
+  .contacts { background: var(--paper); }
+  .contact-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-bottom: 44px; }
+  .contact-card {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 30px 28px;
+    transition: border-color .25s;
+  }
+  .contact-card:hover { border-color: var(--line-strong); }
+  .contact-card .label {
+    font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--text-mute); font-weight: 600; margin-bottom: 12px;
+  }
+  .contact-card a {
+    color: var(--ink); text-decoration: none;
+    font-size: 19px; font-weight: 600;
+    display: inline-block; margin-bottom: 6px;
+    border-bottom: 1px solid var(--gold-soft);
+    padding-bottom: 2px;
+    transition: border-color .2s;
+    word-break: break-word;
+  }
+  .contact-card a:hover { border-color: var(--gold); }
+  .contact-card .sub { font-size: 13.5px; color: var(--text-mute); margin-top: 8px; }
+
+  .requisites { border-top: 1px solid var(--line); padding-top: 28px; }
+  .requisites .label {
+    font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--text-mute); font-weight: 600; margin-bottom: 14px;
+  }
+  .requisites p { font-size: 14.5px; color: var(--text-soft); margin: 5px 0; word-break: break-word; }
+
+  /* ===== ЮРИДИЧЕСКИЕ ДОКУМЕНТЫ ===== */
+  .legal {
+    background: var(--paper-alt);
+    border-top: 1px solid var(--line);
+    padding: 72px 0;
+  }
+  .legal h2 { font-size: 30px; margin-bottom: 10px; }
+  .legal .lead { font-size: 15.5px; margin-bottom: 34px; }
+
+  .legal-list { border-top: 1px solid var(--line); }
+  .legal-item { border-bottom: 1px solid var(--line); }
+  .legal-toggle {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 22px 0;
+    background: none;
+    border: none;
+    font: inherit;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--ink);
+    text-align: left;
+    cursor: pointer;
+    transition: color .2s;
+  }
+  .legal-toggle:hover { color: var(--gold); }
+  .legal-toggle .plus {
+    flex: none;
+    width: 20px; height: 20px;
+    position: relative;
+  }
+  .legal-toggle .plus::before,
+  .legal-toggle .plus::after {
+    content: "";
+    position: absolute;
+    background: var(--gold);
+    transition: transform .3s var(--ease), opacity .3s;
+  }
+  .legal-toggle .plus::before { top: 9px; left: 0; width: 20px; height: 1.5px; }
+  .legal-toggle .plus::after { left: 9px; top: 0; width: 1.5px; height: 20px; }
+  .legal-item.open .plus::after { transform: rotate(90deg); opacity: 0; }
+
+  .legal-body {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows .35s var(--ease);
+  }
+  .legal-item.open .legal-body { grid-template-rows: 1fr; }
+  .legal-body > div { overflow: hidden; }
+
+  .legal-text {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 32px 34px;
+    margin-bottom: 26px;
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--text-soft);
+    max-height: 520px;
+    overflow-y: auto;
+  }
+  .legal-text h3 {
+    font-family: "Inter", sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 22px 0 8px;
+    letter-spacing: .01em;
+  }
+  .legal-text h3:first-child { margin-top: 0; }
+  .legal-text p { margin-bottom: 10px; }
+  .legal-text ul { margin: 0 0 12px 20px; }
+  .legal-text li { margin-bottom: 5px; }
+  .legal-text b { color: var(--ink); font-weight: 600; }
+  .legal-text .doc-meta {
+    font-size: 13px;
+    color: var(--text-mute);
+    padding-bottom: 16px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  /* Контакты в подвале */
+  .footer-contacts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+    margin-top: 34px;
+    padding-top: 30px;
+    border-top: 1px solid var(--line);
+  }
+  .footer-contact .label {
+    font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--text-mute); font-weight: 600; margin-bottom: 8px;
+  }
+  .footer-contact a {
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 15.5px;
+    border-bottom: 1px solid var(--gold-soft);
+    padding-bottom: 2px;
+    transition: border-color .2s;
+    word-break: break-word;
+  }
+  .footer-contact a:hover { border-color: var(--gold); }
+
+  footer {
+    background: var(--ink);
+    color: rgba(255,255,255,.45);
+    text-align: center;
+    padding: 32px 0;
+    font-size: 13px;
+    border-top: 1px solid rgba(255,255,255,.08);
+  }
+  footer a { color: rgba(255,255,255,.72); text-decoration: none; }
+  footer a:hover { color: var(--gold-soft); }
+
+  /* ===== ПЛАВАЮЩИЕ КНОПКИ ===== */
+  .fab { position: fixed; right: 24px; bottom: 24px; z-index: 999; display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
+  .fab-list { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+  .fab-item {
+    display: flex; align-items: center; gap: 10px;
+    opacity: 0; transform: translateY(14px) scale(.85);
+    pointer-events: none;
+    transition: opacity .22s var(--ease), transform .22s var(--ease);
+  }
+  .fab.open .fab-item { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
+  .fab.open .fab-item:nth-child(1) { transition-delay: .12s; }
+  .fab.open .fab-item:nth-child(2) { transition-delay: .08s; }
+  .fab.open .fab-item:nth-child(3) { transition-delay: .04s; }
+  .fab.open .fab-item:nth-child(4) { transition-delay: 0s; }
+
+  .fab-link {
+    width: 50px; height: 50px; border-radius: var(--radius);
+    display: flex; align-items: center; justify-content: center;
+    color: #fff; text-decoration: none;
+    box-shadow: 0 4px 16px rgba(14,26,43,.2);
+    transition: transform .2s;
+  }
+  .fab-link:hover { transform: scale(1.06); }
+  .fab-link svg { width: 22px; height: 22px; }
+  .fab-tg { background: var(--tg); }
+  .fab-wa { background: var(--wa); color: #06301a; }
+  .fab-max { background: var(--max); }
+  .fab-call { background: var(--gold); color: #1a1206; }
+
+  .fab-tip {
+    background: var(--ink); color: #fff;
+    font-size: 12.5px; font-weight: 500;
+    padding: 6px 12px; border-radius: var(--radius);
+    white-space: nowrap;
+  }
+
+  .fab-toggle {
+    width: 60px; height: 60px; border-radius: var(--radius);
+    border: none; cursor: pointer;
+    background: var(--ink); color: var(--gold-soft);
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 6px 22px rgba(14,26,43,.3);
+    transition: transform .25s var(--ease), background .2s;
+  }
+  .fab-toggle:hover { background: var(--ink-soft); }
+  .fab.open .fab-toggle { transform: rotate(135deg); }
+  .fab-toggle svg { width: 26px; height: 26px; }
+
+  .fab-overlay {
+    position: fixed; inset: 0;
+    background: rgba(14,26,43,.32);
+    opacity: 0; visibility: hidden;
+    transition: opacity .22s, visibility .22s;
+    z-index: 998;
+  }
+  .fab-overlay.show { opacity: 1; visibility: visible; }
+
+  .to-top {
+    position: fixed; left: 24px; bottom: 24px; z-index: 997;
+    width: 46px; height: 46px; border-radius: var(--radius);
+    border: 1px solid var(--line-strong);
+    background: var(--paper); color: var(--ink);
+    font-size: 18px; cursor: pointer;
+    box-shadow: 0 4px 16px rgba(14,26,43,.12);
+    opacity: 0; visibility: hidden; transform: translateY(12px);
+    transition: opacity .25s, transform .25s, visibility .25s, border-color .2s;
+  }
+  .to-top.show { opacity: 1; visibility: visible; transform: translateY(0); }
+  .to-top:hover { border-color: var(--gold); }
+
+  /* ===== ПЛАНШЕТ ===== */
+  @media (max-width: 960px) {
+    section { padding: 72px 0; }
+    .container { padding: 0 24px; }
+    .hero { padding: 80px 0 64px; }
+    .hero h1 { font-size: 42px; }
+    h2 { font-size: 32px; }
+    .about-grid { grid-template-columns: 1fr; gap: 40px; }
+    .about-photo { max-width: 380px; aspect-ratio: 1 / 1; }
+    .stats { grid-template-columns: 1fr; }
+    .stat { padding: 24px 0; }
+    .stat + .stat { padding-left: 0; border-left: none; border-top: 1px solid rgba(255,255,255,.14); }
+    .cards { grid-template-columns: 1fr; }
+    .reviews-grid { grid-template-columns: 1fr 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .legal-text { padding: 26px 24px; }
+  }
+
+  @media (max-width: 700px) {
+    .reviews-grid { grid-template-columns: 1fr; }
+    .reviews-cta { flex-direction: column; align-items: flex-start; }
+    .btn-review { width: 100%; justify-content: center; }
+    .faq-answer p { padding-right: 0; }
+    .legal { padding: 56px 0; }
+  }
+
+  @media (max-width: 600px) {
+    .fab-tip { display: none; }
+  }
+
+  @media (max-width: 480px) {
+    .container { padding: 0 18px; }
+    section { padding: 56px 0; }
+    .hero { padding: 60px 0 48px; }
+    .hero h1 { font-size: 30px; line-height: 1.16; }
+    .hero .lead { font-size: 16px; }
+    h2 { font-size: 26px; }
+    .legal h2 { font-size: 24px; }
+    .lead { font-size: 16px; }
+    .hero-actions { margin-bottom: 44px; }
+    .btn-primary, .btn-ghost { width: 100%; justify-content: center; }
+    .stat b { font-size: 34px; }
+    .card { padding: 26px 22px; }
+    .card h3 { font-size: 18px; }
+    .review { padding: 26px 22px 24px; }
+    .review::before { left: 16px; font-size: 48px; }
+    .faq-question { font-size: 15.5px; gap: 16px; padding: 22px 0; }
+    .faq-answer p { font-size: 15px; padding-bottom: 22px; }
+    .cta-buttons { flex-direction: column; }
+    .btn-tg, .btn-wa, .btn-max, .btn-call { justify-content: center; width: 100%; }
+    .contact-card { padding: 22px 20px; }
+    .contact-card a { font-size: 17px; }
+    .legal-toggle { font-size: 15px; padding: 20px 0; gap: 16px; }
+    .legal-text { padding: 22px 18px; font-size: 13.5px; max-height: 420px; }
+    .fab { right: 14px; bottom: 14px; }
+    .fab-toggle { width: 54px; height: 54px; }
+    .fab-link { width: 46px; height: 46px; }
+    .fab-link svg { width: 20px; height: 20px; }
+    .to-top { display: none; }
+    footer { padding: 24px 0 88px; }
+  }
+
+  @media (max-width: 360px) {
+    .hero h1 { font-size: 26px; }
+    h2 { font-size: 23px; }
+    .container { padding: 0 14px; }
+    .stat b { font-size: 30px; }
+    .fab-toggle { width: 50px; height: 50px; }
+    .fab-link { width: 43px; height: 43px; }
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #101725;
+      --paper-alt: #131c2c;
+      --line: #243044;
+      --line-strong: #33415a;
+      --text: #e8ecf3;
+      --text-soft: #a8b3c5;
+      --text-mute: #7c8798;
+      --ink: #0b1220;
+    }
+    body { background: var(--paper); }
+    .about { background: var(--paper); }
+    .services, .faq, .legal { background: var(--paper-alt); }
+    .boosty, .contacts, .reviews { background: var(--paper); }
+    .card { background: var(--paper-alt); }
+    .card:hover { background: #172033; }
+    .review { background: var(--paper-alt); }
+    .legal-text { background: var(--paper); }
+    .to-top { background: var(--paper-alt); color: var(--text); }
+    .btn-dark { background: var(--gold); color: #1a1206; }
+    .btn-review { background: var(--gold); color: #1a1206; }
+    .faq-question, .legal-toggle { color: var(--text); }
+  }
+
+  a:focus-visible, button:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LegalService",
+  "name": "Территория Права",
+  "description": "Судебная защита граждан и бизнеса: банковское право, 115-ФЗ и 161-ФЗ, судебное представительство, споры с госорганами, имущественные споры.",
+  "founder": { "@type": "Person", "name": "Лопаткин Дмитрий Юрьевич" },
+  "telephone": "+79679677631",
+  "email": "mitja79@inbox.ru",
+  "areaServed": "RU",
+  "priceRange": "₽₽",
+  "sameAs": ["https://t.me/Nepokornij", "https://boosty.to/ligazashitipravdolznikov"]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Сколько стоит консультация и как формируется цена?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Консультация платная. Стоимость зависит от сложности вопроса и объёма документов, которые нужно изучить. Точную сумму называю до встречи, после короткого описания ситуации. Пошлины, нотариальные действия и другие обязательные расходы оплачиваются отдельно."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Работаете ли вы с клиентами из других регионов?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Да. Веду дела по всей России: первая встреча возможна дистанционно по видеосвязи, документы передаются через мессенджеры или почту. Участие в суде другого региона оформляется отдельно — через поручение или выезд."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Какие документы нужны для первой консультации?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Достаточно того, что есть на руках: переписка с банком, уведомления, постановления приставов, судебные документы, кредитные договоры. Если документов нет — разберём ситуацию по вашему описанию и определим, что нужно запросить."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Сколько времени занимает разблокировка счёта по 115-ФЗ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Срок зависит от конкретного случая и реакции банка. Обычно подготовка и подача пакета документов занимает несколько дней, рассмотрение банком — до двух недель. Если требуется жалоба в Банк России или суд, срок увеличивается. Реальные сроки по вашей ситуации назову после изучения документов."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Как происходит оплата услуг?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Оплата производится по договору, до начала работы. Стоимость фиксируется в договоре после обсуждения объёма работы, числа судебных заседаний и инстанций. Пошлины, нотариальные действия и другие обязательные расходы оплачиваются отдельно."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Что делать, если дело уже проиграно в первой инстанции?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Решение можно обжаловать в апелляции в течение месяца со дня изготовления в окончательной форме. Срок ограничен, поэтому обращаться стоит сразу. Изучу решение, найду процессуальные нарушения и основания для отмены или изменения."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="hero">
+  <div class="container">
+    <div class="eyebrow">Территория Права</div>
+    <h1>Профессиональная судебная защита ваших интересов</h1>
+    <p class="lead">Приветствую! Я — Дмитрий Юрьевич, практикующий юрист с опытом более 8 лет. Обеспечиваю надёжную правовую защиту граждан и бизнеса при конфликтах с финансовыми организациями, судебными инстанциями и государственными органами.</p>
+
+    <div class="hero-actions">
+      <a class="btn-primary" href="#zapis">Записаться на консультацию</a>
+      <a class="btn-ghost" href="#uslugi">Направления работы</a>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b>8+</b><span>лет непрерывного юридического стажа</span></div>
+      <div class="stat"><b>28 000+</b><span>проведённых консультаций</span></div>
+      <div class="stat"><b>1 000+</b><span>успешно завершённых судебных процессов во всех инстанциях</span></div>
+    </div>
+  </div>
+</header>
+
+<section class="about grid-bg">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-photo reveal">
+        <img src="photo.jpg" alt="Дмитрий Юрьевич Лопаткин, юрист" loading="lazy" decoding="async">
+      </div>
+      <div class="about-text reveal">
+        <div class="eyebrow">О юристе</div>
+        <h2>Дмитрий Юрьевич</h2>
+        <p>Практикующий юрист с опытом более 8 лет. Ключевая задача — обеспечить надёжную правовую защиту граждан и бизнеса при конфликтах с финансовыми организациями, судебными инстанциями и государственными органами.</p>
+        <p>Веду дела по банковским разблокировкам, судебному представительству, спорам с госорганами и имущественным разногласиям — от первой консультации до исполнения решения суда.</p>
+        <div class="about-sign">
+          Лопаткин Дмитрий Юрьевич
+          <span>ИП · ОГРНИП 325784700281660</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="uslugi">
+  <div class="container">
+    <div class="services-head reveal">
+      <div class="eyebrow">Направления работы</div>
+      <h2>Чем я могу вам помочь</h2>
+    </div>
+    <div class="cards">
+      <article class="card reveal">
+        <div class="num">01</div>
+        <h3>Банковское право и разблокировки</h3>
+        <p>Работа по 115-ФЗ и 161-ФЗ: реабилитация деловой репутации, вывод из чёрных списков ФинЦЕРТ и платформы «ЗСК» Банка России, отмена ограничений по счетам и картам.</p>
+      </article>
+      <article class="card reveal">
+        <div class="num">02</div>
+        <h3>Судебное представительство</h3>
+        <p>Составление исковых заявлений, апелляционных и кассационных жалоб, процессуальная защита в судах общей юрисдикции и арбитраже.</p>
+      </article>
+      <article class="card reveal">
+        <div class="num">03</div>
+        <h3>Споры с госорганами</h3>
+        <p>Обжалование незаконных действий приставов (ФССП), сотрудников полиции и чиновников в порядке административного судопроизводства (КАС РФ).</p>
+      </article>
+      <article class="card reveal">
+        <div class="num">04</div>
+        <h3>Имущественные споры</h3>
+        <p>Раздел совместно нажитого имущества, защита права собственности, снятие арестов с недвижимости, земельные разногласия.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ОТЗЫВЫ -->
+<section class="reviews" id="otzyvy">
+  <div class="container">
+    <div class="reviews-head reveal">
+      <div class="eyebrow">Отзывы клиентов</div>
+      <h2>Результаты, а не обещания</h2>
+      <p class="lead">Отзывы приведены с согласия клиентов. Имена сокращены, детали дел не раскрываются в интересах сторон.</p>
+    </div>
+
+    <div class="reviews-grid">
+      <article class="review reveal">
+        <span class="review-tag">115-ФЗ</span>
+        <p class="review-text">Банк заблокировал счёт и карты по 115-ФЗ, вернуть доступ самостоятельно не удалось. Дмитрий Юрьевич разобрал документы, подготовил пакет для банка и жалобу в ЦБ. Ограничения сняли, счёт работает. Отдельно ценю, что объяснял каждый шаг простым языком.</p>
+        <div class="review-author">
+          <b>Алексей М.</b>
+          <span>ИП, Санкт-Петербург · разблокировка счёта</span>
+        </div>
+      </article>
+
+      <article class="review reveal">
+        <span class="review-tag">ФССП</span>
+        <p class="review-text">Приставы списывали деньги с карты без уведомления, и я не понимал, откуда долг. Составили жалобу в порядке КАС РФ, добились перерасчёта и снятия ошибочного взыскания. Работа шла без моего постоянного участия — от меня только документы.</p>
+        <div class="review-author">
+          <b>Ирина К.</b>
+          <span>Москва · спор с приставами</span>
+        </div>
+      </article>
+
+      <article class="review reveal">
+        <span class="review-tag">Имущество</span>
+        <p class="review-text">Раздел имущества после развода шёл тяжело: спорили по квартире и ипотеке. Мне важно было сохранить жильё для ребёнка. Получили решение в мою пользу, арест с доли сняли. Понравилось, что сразу назвали реальные сроки и стоимость, без сюрпризов по ходу дела.</p>
+        <div class="review-author">
+          <b>Наталья В.</b>
+          <span>Калининград · раздел имущества</span>
+        </div>
+      </article>
+
+      <article class="review reveal">
+        <span class="review-tag">Арбитраж</span>
+        <p class="review-text">Контрагент не оплатил поставку, сумма для нас существенная. Подготовили иск и обеспечительные меры, суд встал на нашу сторону. Деньги взыскали через приставов, сопровождение шло до фактического поступления на счёт. Рекомендую как юриста, который доводит дело до конца.</p>
+        <div class="review-author">
+          <b>Сергей Т.</b>
+          <span>ООО, Ленинградская область · взыскание задолженности</span>
+        </div>
+      </article>
+
+      <article class="review reveal">
+        <span class="review-tag">Банковское право</span>
+        <p class="review-text">Попал в чёрный список ФинЦЕРТ — счета в двух банках закрылись одновременно. Честно скажу, сначала не верил, что это решается. Прошли процедуру, вывели из списков, репутацию восстановили. Отдельное спасибо за шаблоны документов на Boosty: часть бумаг я подготовил сам и сэкономил.</p>
+        <div class="review-author">
+          <b>Дмитрий Р.</b>
+          <span>Предприниматель · ФинЦЕРТ и платформа «ЗСК»</span>
+        </div>
+      </article>
+
+      <article class="review reveal">
+        <span class="review-tag">Судебное представительство</span>
+        <p class="review-text">Дело было сложное, в первой инстанции нам отказали. Дмитрий Юрьевич подготовил апелляционную жалобу, нашёл ошибки в решении суда, и апелляция его отменила. Всегда на связи, отвечает по существу. Для меня это редкость — раньше сталкивалась с юристами, которых не дождёшься.</p>
+        <div class="review-author">
+          <b>Ольга П.</b>
+          <span>Санкт-Петербург · апелляция</span>
+        </div>
+      </article>
+    </div>
+
+    <div class="reviews-cta reveal">
+      <p><b>Работали со мной?</b> Расскажите, как прошло дело — это помогает другим людям решиться на первый шаг. Отзыв можно прислать в Telegram или в сообщения группы.</p>
+      <a class="btn-review" href="https://t.me/Nepokornij" target="_blank" rel="noopener">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M21.9 4.3 18.7 19c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13.1 1.4 11.6c-1-.3-1-1 .2-1.5l19-7.3c.9-.3 1.6.2 1.3 1.5Z"/>
+        </svg>
+        Оставить отзыв
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ЧАСТЫЕ ВОПРОСЫ -->
+<section class="faq" id="faq">
+  <div class="container">
+    <div class="faq-head reveal">
+      <div class="eyebrow">Частые вопросы</div>
+      <h2>Отвечаю на главное</h2>
+      <p class="lead">То, о чём спрашивают чаще всего перед первой встречей.</p>
+    </div>
+
+    <div class="faq-list">
+      <div class="faq-item reveal">
+        <button class="faq-question" aria-expanded="false">
+          Сколько стоит консультация и как формируется цена?
+          <span class="faq-icon" aria-hidden="true"></span>
+        </button>
+        <div class="faq-answer">
+          <div>
+            <p>Консультация <b>платная</b>. Стоимость зависит от сложности вопроса и объёма документов, которые нужно изучить. Точную сумму называю до встречи, после короткого описания ситуации. Пошлины, нотариальные действия и другие обязательные расходы оплачиваются отдельно.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item reveal">
+        <button class="faq-question" aria-expanded="false">
+          Работаете ли вы с клиентами из других регионов?
+          <span class="faq-icon" aria-hidden="true"></span>
+        </button>
+        <div class="faq-answer">
+          <div>
+            <p>Да. Веду дела по всей России: первая встреча возможна дистанционно по видеосвязи, документы передаются через мессенджеры или почту. Участие в суде другого региона оформляется отдельно — через поручение или выезд.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item reveal">
+        <button class="faq-question" aria-expanded="false">
+          Какие документы нужны для первой консультации?
+          <span class="faq-icon" aria-hidden="true"></span>
+        </button>
+        <div class="faq-answer">
+          <div>
+            <p>Достаточно того, что есть на руках: переписка с банком, уведомления, постановления приставов, судебные документы, кредитные договоры. Если документов нет — разберём ситуацию по вашему описанию и определим, что нужно запросить.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item reveal">
+        <button class="faq-question" aria-expanded="false">
+          Сколько времени занимает разблокировка счёта по 115-ФЗ?
+          <span class="faq-icon" aria-hidden="true"></span>
+        </button>
+        <div class="faq-answer">
+          <div>
+            <p>Срок зависит от конкретного случая и реакции банка. Обычно подготовка и подача пакета документов занимает несколько дней, рассмотрение банком — до двух недель. Если требуется жалоба в Банк России или суд, срок увеличивается. Реальные сроки по вашей ситуации назову после изучения документов.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item reveal">
+        <button class="faq-question" aria-expanded="false">
+          Как происходит оплата услуг?
+          <span class="faq-icon" aria-hidden="true"></span>
+        </button>
+        <div class="faq-answer">
+          <div>
+            <p>Оплата производится <b>по договору, до начала работы</b>. Стоимость фиксируется в договоре после обсуждения объёма работы, числа судебных заседаний и инстанций. Пошлины, нотариальные действия и другие обязательные расходы оплачиваются отдельно.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item reveal">
+        <button class="faq-question" aria-expanded="false">
+          Что делать, если дело уже проиграно в первой инстанции?
+          <span class="faq-icon" aria-hidden="true"></span>
+        </button>
+        <div class="faq-answer">
+          <div>
+            <p>Решение можно обжаловать в апелляции в течение месяца со дня изготовления в окончательной форме. Срок ограничен, поэтому обращаться стоит сразу. Изучу решение, найду процессуальные нарушения и основания для отмены или изменения.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="boosty">
+  <div class="container reveal">
+    <div class="eyebrow">Готовые документы</div>
+    <h2>Нужен готовый образец документа?</h2>
+    <p class="lead">Более 100 проверенных процессуальных шаблонов, жалоб и инструкций ждут вас на Boosty.</p>
+    <a class="btn-dark" href="https://boosty.to/ligazashitipravdolznikov" target="_blank" rel="noopener">Перейти на Boosty</a>
+  </div>
+</section>
+
+<section class="contact-cta" id="zapis">
+  <div class="container">
+    <div class="eyebrow">Связаться со мной</div>
+    <h2>Запишитесь на консультацию</h2>
+    <p class="lead">Выберите удобный способ связи — отвечу лично и разберу вашу ситуацию.</p>
+
+    <div class="cta-buttons">
+      <a class="btn-tg" href="https://t.me/Nepokornij" target="_blank" rel="noopener">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M21.9 4.3 18.7 19c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13.1 1.4 11.6c-1-.3-1-1 .2-1.5l19-7.3c.9-.3 1.6.2 1.3 1.5Z"/>
+        </svg>
+        Telegram
+      </a>
+      <a class="btn-wa" href="https://wa.me/79679677631?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BD%D0%B0%20%D0%BA%D0%BE%D0%BD%D1%81%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%86%D0%B8%D1%8E" target="_blank" rel="noopener">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 2a10 10 0 0 0-8.5 15.2L2 22l4.9-1.4A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .9.9-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.1-.2 0-.4.1-.5l.7-.8c.1-.2.1-.3 0-.5l-.7-1.7c-.2-.4-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.3.3-.9.9-.9 2.1 0 1.3.9 2.5 1 2.7.2.2 1.8 2.8 4.4 3.8 2.2.9 2.6.7 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2 0-.1-.2-.1-.4-.2Z"/>
+        </svg>
+        WhatsApp
+      </a>
+      <a class="btn-max" href="https://max.ru/u/+79679677631" target="_blank" rel="noopener">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 20V6.5a2 2 0 0 1 3.6-1.2L12 11l4.4-5.7A2 2 0 0 1 20 6.5V20"/>
+        </svg>
+        MAX
+      </a>
+      <a class="btn-call" href="tel:+79679677631">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M6.6 10.8c1.4 2.8 3.8 5.2 6.6 6.6l2.2-2.2c.3-.3.7-.4 1.1-.2 1.2.4 2.5.6 3.8.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.6.6 3.8.1.4 0 .8-.2 1.1l-2.3 1.9Z"/>
+        </svg>
+        Позвонить
+      </a>
+    </div>
+
+    <p class="cta-note">
+      <b>Telegram:</b> @Nepokornij · <b>WhatsApp, MAX и телефон:</b> +7 967 967-76-31<br>
+      Приём обращений по МСК: Пн–Пт 10:00–20:00, Сб–Вс 10:00–17:00
+    </p>
+  </div>
+</section>
+
+<section class="contacts" id="contacts">
+  <div class="container">
+    <div class="reveal">
+      <div class="eyebrow">Связь и запись</div>
+      <h2>Контакты</h2>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-card reveal">
+        <div class="label">Telegram</div>
+        <a href="https://t.me/Nepokornij" target="_blank" rel="noopener">@Nepokornij</a>
+        <div class="sub">Личные сообщения и сообщения группы</div>
+      </div>
+      <div class="contact-card reveal">
+        <div class="label">Телефон и мессенджеры</div>
+        <a href="tel:+79679677631">+7 967 967-76-31</a>
+        <div class="sub">WhatsApp · Telegram · MAX · IMO</div>
+      </div>
+      <div class="contact-card reveal">
+        <div class="label">Электронная почта</div>
+        <a href="mailto:mitja79@inbox.ru">mitja79@inbox.ru</a>
+        <div class="sub">Для официальных обращений и документов</div>
+      </div>
+      <div class="contact-card reveal">
+        <div class="label">Готовые документы</div>
+        <a href="https://boosty.to/ligazashitipravdolznikov" target="_blank" rel="noopener">Boosty</a>
+        <div class="sub">Более 100 процессуальных шаблонов и инструкций</div>
+      </div>
+    </div>
+
+    <div class="requisites reveal">
+      <div class="label">Официальные реквизиты</div>
+      <p>ИП Лопаткин Дмитрий Юрьевич</p>
+      <p>ОГРНИП: 325784700281660</p>
+      <p>ОКВЭД: 69.10 — Деятельность в области права</p>
+    </div>
+  </div>
+</section>
+
+<!-- ЮРИДИЧЕСКИЕ ДОКУМЕНТЫ -->
+<section class="legal" id="legal">
+  <div class="container">
+    <div class="reveal">
+      <div class="eyebrow">Правовая информация</div>
+      <h2>Документы и реквизиты</h2>
+      <p class="lead">Условия оказания услуг и правила обработки персональных данных. Документы раскрываются по нажатию.</p>
+    </div>
+
+    <div class="legal-list">
+      <!-- ПУБЛИЧНАЯ ОФЕРТА -->
+      <div class="legal-item reveal">
+        <button class="legal-toggle" aria-expanded="false">
+          Публичная оферта на оказание юридических услуг
+          <span class="plus" aria-hidden="true"></span>
+        </button>
+        <div class="legal-body">
+          <div>
+            <div class="legal-text">
+              <div class="doc-meta">Редакция от 17 декабря 2026 года · ИП Лопаткин Дмитрий Юрьевич, ОГРНИП 325784700281660</div>
+
+              <h3>1. Общие положения</h3>
+              <p>1.1. Настоящий документ является публичной офертой (далее — Оферта) в соответствии со статьёй 437 Гражданского кодекса Российской Федерации и содержит все существенные условия договора возмездного оказания юридических услуг.</p>
+              <p>1.2. Оферта адресована неопределённому кругу лиц — физическим лицам и индивидуальным предпринимателям, а также юридическим лицам, заинтересованным в получении юридических услуг.</p>
+              <p>1.3. Акцептом Оферты (полным и безоговорочным принятием её условий) признаётся совершение Заказчиком одного из следующих действий: оплата услуг Исполнителя, направление заявки с указанием согласия с условиями Оферты, подписание отдельного договора со ссылкой на настоящую Оферту.</p>
+              <p>1.4. С момента акцепта Оферта имеет силу договора между Заказчиком и Исполнителем.</p>
+
+              <h3>2. Стороны</h3>
+              <p>2.1. <b>Исполнитель:</b> индивидуальный предприниматель Лопаткин Дмитрий Юрьевич, ОГРНИП 325784700281660, ОКВЭД 69.10 «Деятельность в области права». Адрес электронной почты для обращений: mitja79@inbox.ru.</p>
+              <p>2.2. <b>Заказчик:</b> любое дееспособное физическое лицо, индивидуальный предприниматель или юридическое лицо, акцептовавшее Оферту.</p>
+
+              <h3>3. Предмет договора</h3>
+              <p>3.1. Исполнитель обязуется по заданию Заказчика оказать юридические услуги, а Заказчик обязуется принять и оплатить эти услуги.</p>
+              <p>3.2. Виды услуг:</p>
+              <ul>
+                <li>устные и письменные консультации по правовым вопросам;</li>
+                <li>анализ документов и правовая оценка ситуации;</li>
+                <li>подготовка исковых заявлений, жалоб, претензий, ходатайств и иных процессуальных документов;</li>
+                <li>представительство интересов Заказчика в судах общей юрисдикции, арбитражных судах, а также в государственных органах;</li>
+                <li>сопровождение процедур, связанных с применением Федеральных законов № 115-ФЗ и № 161-ФЗ (разблокировка счетов, работа с ФинЦЕРТ и платформой «ЗСК» Банка России);</li>
+                <li>сопровождение споров об имуществе, семейных и наследственных споров.</li>
+              </ul>
+              <p>3.3. Конкретный перечень, объём и стоимость услуг по каждому делу согласовываются сторонами индивидуально и фиксируются в отдельном соглашении, счёте или переписке.</p>
+              <p>3.4. Исполнитель оказывает услуги лично либо с привлечением третьих лиц, отвечая за их действия перед Заказчиком.</p>
+
+              <h3>4. Порядок оказания услуг</h3>
+              <p>4.1. Услуги оказываются на основании заявки Заказчика, направленной по электронной почте, через мессенджеры или иным согласованным способом.</p>
+              <p>4.2. До начала оказания услуг Исполнитель сообщает Заказчику предварительную стоимость, сроки и перечень необходимых документов.</p>
+              <p>4.3. Услуги считаются оказанными с момента направления Заказчику результата (документа, консультации, отчёта о совершённых действиях) либо с момента подписания акта.</p>
+              <p>4.4. Если Заказчик в течение 5 (пяти) рабочих дней с момента получения результата не направил мотивированные возражения, услуги считаются принятыми в полном объёме.</p>
+
+              <h3>5. Стоимость услуг и порядок оплаты</h3>
+              <p>5.1. Стоимость услуг определяется соглашением сторон по каждому делу и указывается в счёте или договоре.</p>
+              <p>5.2. Оплата производится в порядке предоплаты, если иное не согласовано сторонами.</p>
+              <p>5.3. В стоимость услуг не входят и оплачиваются Заказчиком отдельно: государственные пошлины, нотариальные расходы, экспертизы, транспортные и командировочные расходы, публикации, вознаграждение финансового управляющего и иные обязательные платежи.</p>
+              <p>5.4. Рассрочка платежа предоставляется только по отдельному письменному соглашению сторон.</p>
+
+              <h3>6. Права и обязанности сторон</h3>
+              <p>6.1. Исполнитель обязуется: оказывать услуги добросовестно и профессионально; информировать Заказчика о ходе дела; сохранять конфиденциальность полученных сведений.</p>
+              <p>6.2. Исполнитель вправе: запрашивать у Заказчика документы и сведения, необходимые для оказания услуг; приостановить оказание услуг при неоплате или непредоставлении документов.</p>
+              <p>6.3. Заказчик обязуется: предоставлять достоверные документы и сведения; своевременно оплачивать услуги; не требовать от Исполнителя совершения действий, выходящих за рамки закона.</p>
+
+              <h3>7. Ответственность сторон</h3>
+              <p>7.1. Исполнитель не гарантирует достижения конкретного результата (принятия судом определённого решения), поскольку исход дела зависит от обстоятельств, не находящихся под контролем Исполнителя.</p>
+              <p>7.2. Исполнитель не несёт ответственности за последствия, вызванные предоставлением Заказчиком недостоверных или неполных сведений.</p>
+              <p>7.3. Ответственность Исполнителя ограничена суммой, фактически уплаченной Заказчиком по соответствующему делу.</p>
+              <p>7.4. За неисполнение обязательств стороны несут ответственность в соответствии с законодательством Российской Федерации.</p>
+
+              <h3>8. Конфиденциальность и персональные данные</h3>
+              <p>8.1. Исполнитель обязуется сохранять адвокатскую и иную охраняемую законом тайну в отношении сведений, полученных от Заказчика.</p>
+              <p>8.2. Обработка персональных данных осуществляется в соответствии с Политикой обработки персональных данных, размещённой на настоящем сайте.</p>
+
+              <h3>9. Срок действия и изменение Оферты</h3>
+              <p>9.1. Оферта действует бессрочно до момента её отзыва Исполнителем.</p>
+              <p>9.2. Исполнитель вправе в любое время изменить условия Оферты, разместив новую редакцию на сайте. Изменения не распространяются на уже заключённые и оплаченные договоры.</p>
+
+              <h3>10. Разрешение споров</h3>
+              <p>10.1. Стороны обязуются решать споры путём переговоров. Претензионный порядок обязателен, срок ответа на претензию — 10 (десять) календарных дней.</p>
+              <p>10.2. При недостижении согласия спор рассматривается в суде по правилам подсудности, установленным законодательством Российской Федерации.</p>
+
+              <h3>11. Реквизиты Исполнителя</h3>
+              <p>ИП Лопаткин Дмитрий Юрьевич</p>
+              <p>ОГРНИП: 325784700281660</p>
+              <p>ОКВЭД: 69.10 — Деятельность в области права</p>
+              <p>Электронная почта: mitja79@inbox.ru</p>
+              <p>Телефон: +7 967 967-76-31</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ПОЛИТИКА ОБРАБОТКИ ПЕРСОНАЛЬНЫХ ДАННЫХ -->
+      <div class="legal-item reveal">
+        <button class="legal-toggle" aria-expanded="false">
+          Политика обработки персональных данных
+          <span class="plus" aria-hidden="true"></span>
+        </button>
+        <div class="legal-body">
+          <div>
+            <div class="legal-text">
+              <div class="doc-meta">Редакция от 17 декабря 2026 года · ИП Лопаткин Дмитрий Юрьевич, ОГРНИП 325784700281660</div>
+
+              <h3>1. Общие положения</h3>
+              <p>1.1. Настоящая Политика определяет порядок обработки персональных данных и меры по обеспечению их безопасности, применяемые индивидуальным предпринимателем Лопаткиным Дмитрием Юрьевичем (далее — Оператор).</p>
+              <p>1.2. Политика разработана в соответствии с Федеральным законом от 27.07.2006 № 152-ФЗ «О персональных данных» и иными нормативными правовыми актами Российской Федерации.</p>
+              <p>1.3. Политика действует в отношении всей информации, которую Оператор может получить о посетителях сайта, а также о лицах, обратившихся за юридическими услугами.</p>
+
+              <h3>2. Термины и определения</h3>
+              <p>2.1. <b>Персональные данные</b> — любая информация, относящаяся прямо или косвенно к определённому или определяемому физическому лицу (субъекту персональных данных).</p>
+              <p>2.2. <b>Обработка персональных данных</b> — любое действие или совокупность действий с персональными данными, включая сбор, запись, систематизацию, накопление, хранение, уточнение, использование, передачу, обезличивание, блокирование, удаление и уничтожение.</p>
+              <p>2.3. <b>Оператор</b> — ИП Лопаткин Дмитрий Юрьевич, самостоятельно или совместно с другими лицами организующий обработку персональных данных.</p>
+              <p>2.4. <b>Субъект</b> — физическое лицо, персональные данные которого обрабатываются Оператором.</p>
+
+              <h3>3. Состав обрабатываемых данных</h3>
+              <p>3.1. Оператор обрабатывает следующие категории персональных данных, предоставляемых субъектом добровольно:</p>
+              <ul>
+                <li>фамилия, имя, отчество;</li>
+                <li>номер телефона;</li>
+                <li>адрес электронной почты;</li>
+                <li>никнейм и идентификатор в мессенджерах (Telegram, WhatsApp, MAX и др.);</li>
+                <li>сведения, содержащиеся в документах, переданных для оказания юридических услуг;</li>
+                <li>технические данные: IP-адрес, сведения о браузере и устройстве, файлы cookie.</li>
+              </ul>
+              <p>3.2. Оператор не обрабатывает специальные категории персональных данных (о расовой, национальной принадлежности, политических взглядах, религиозных убеждениях, состоянии здоровья, интимной жизни), за исключением случаев, когда такие сведения необходимы для оказания услуг и предоставлены субъектом добровольно в рамках конкретного дела.</p>
+              <p>3.3. Оператор не обрабатывает биометрические персональные данные.</p>
+
+              <h3>4. Цели обработки</h3>
+              <p>4.1. Обработка персональных данных осуществляется в целях:</p>
+              <ul>
+                <li>рассмотрения обращений и заявок субъекта;</li>
+                <li>заключения и исполнения договора об оказании юридических услуг;</li>
+                <li>связи с субъектом, направления ответов и уведомлений;</li>
+                <li>ведения бухгалтерского и налогового учёта;</li>
+                <li>исполнения требований законодательства Российской Федерации.</li>
+              </ul>
+
+              <h3>5. Правовые основания обработки</h3>
+              <p>5.1. Обработка осуществляется на основании: согласия субъекта на обработку его персональных данных; заключённого договора; требований законодательства, включая Федеральный закон № 152-ФЗ.</p>
+              <p>5.2. Согласие даётся субъектом путём направления заявки, сообщения в мессенджере, звонка или иного активного действия, направленного на получение услуг.</p>
+
+              <h3>6. Порядок и условия обработки</h3>
+              <p>6.1. Обработка персональных данных осуществляется с использованием средств автоматизации и без их использования.</p>
+              <p>6.2. Оператор принимает необходимые правовые, организационные и технические меры для защиты персональных данных от неправомерного доступа, уничтожения, изменения, блокирования и распространения.</p>
+              <p>6.3. Персональные данные хранятся не дольше, чем этого требуют цели обработки, либо в течение срока, установленного законодательством.</p>
+              <p>6.4. Оператор не передаёт персональные данные третьим лицам, за исключением случаев, предусмотренных законом, либо с согласия субъекта.</p>
+
+              <h3>7. Права субъекта персональных данных</h3>
+              <p>7.1. Субъект вправе:</p>
+              <ul>
+                <li>получать информацию об обработке своих персональных данных;</li>
+                <li>требовать уточнения, блокирования или уничтожения данных, если они неполны, устарели, неточны или незаконно получены;</li>
+                <li>отозвать согласие на обработку персональных данных;</li>
+                <li>обжаловать действия Оператора в уполномоченном органе по защите прав субъектов персональных данных (Роскомнадзор) или в суде.</li>
+              </ul>
+              <p>7.2. Для реализации своих прав субъект направляет Оператору письменный запрос по адресу электронной почты: <b>mitja79@inbox.ru</b>.</p>
+              <p>7.3. Запрос должен содержать сведения, позволяющие идентифицировать субъекта, и существо требования. Срок рассмотрения запроса — 10 (десять) рабочих дней с момента получения.</p>
+
+              <h3>8. Использование файлов cookie</h3>
+              <p>8.1. Сайт может использовать файлы cookie для корректной работы страниц и анализа посещаемости.</p>
+              <p>8.2. Субъект может отключить файлы cookie в настройках браузера, однако это может повлиять на работу отдельных элементов сайта.</p>
+
+              <h3>9. Заключительные положения</h3>
+              <p>9.1. Оператор вправе вносить изменения в настоящую Политику, публикуя новую редакцию на сайте. Изменения вступают в силу с момента публикации.</p>
+              <p>9.2. Вопросы, не урегулированные Политикой, разрешаются в соответствии с законодательством Российской Федерации.</p>
+
+              <h3>10. Контакты Оператора</h3>
+              <p>ИП Лопаткин Дмитрий Юрьевич</p>
+              <p>ОГРНИП: 325784700281660</p>
+              <p>Электронная почта: mitja79@inbox.ru</p>
+              <p>Телефон: +7 967 967-76-31</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-contacts reveal">
+      <div class="footer-contact">
+        <div class="label">Электронная почта</div>
+        <a href="mailto:mitja79@inbox.ru">mitja79@inbox.ru</a>
+      </div>
+      <div class="footer-contact">
+        <div class="label">Телефон</div>
+        <a href="tel:+79679677631">+7 967 967-76-31</a>
+      </div>
+      <div class="footer-contact">
+        <div class="label">Telegram</div>
+        <a href="https://t.me/Nepokornij" target="_blank" rel="noopener">@Nepokornij</a>
+      </div>
+      <div class="footer-contact">
+        <div class="label">Реквизиты</div>
+        <a href="#legal">ИП Лопаткин Д. Ю. · ОГРНИП 325784700281660</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    © <span id="year"></span> Территория Права · ИП Лопаткин Д. Ю. · ОГРНИП 325784700281660<br>
+    <a href="mailto:mitja79@inbox.ru">mitja79@inbox.ru</a> · <a href="tel:+79679677631">+7 967 967-76-31</a>
+  </div>
+</footer>
+
+<div class="fab-overlay
+```
